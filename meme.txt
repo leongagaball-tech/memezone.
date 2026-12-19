@@ -1,0 +1,108 @@
+```html
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MemeZone 😂</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+    text-align: center;
+}
+
+header {
+    background: #7c3aed;
+    padding: 25px;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.container {
+    margin: 40px auto;
+    max-width: 500px;
+    padding: 20px;
+}
+
+.meme {
+    background: #222;
+    border-radius: 20px;
+    padding: 25px;
+    margin: 20px;
+    font-size: 65px;
+}
+
+button {
+    background: #9333ea;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 12px;
+    font-size: 18px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+button:hover {
+    background: #a855f7;
+    transform: scale(1.05);
+}
+
+footer {
+    margin-top: 60px;
+    color: gray;
+}
+</style>
+</head>
+
+<body>
+
+<header>😂 MemeZone 😂</header>
+
+<div class="container">
+    <h1>Willkommen in der MemeZone!</h1>
+    <p>Hier gibt es maximalen Meme-Content.</p>
+
+    <div class="meme" id="meme">😂</div>
+
+    <h2 id="caption">Wenn der Lehrer sagt: Es gibt Hausaufgaben.</h2>
+
+    <button onclick="newMeme()">🎲 Neues Meme</button>
+    <button onclick="likeMeme()">❤️ Like <span id="likes">0</span></button>
+</div>
+
+<footer>
+    © 2026 MemeZone – Lachen ist Pflicht 😂
+</footer>
+
+<script>
+const memes = [
+    ["😂", "Wenn der Lehrer sagt: Es gibt Hausaufgaben."],
+    ["💀", "Wenn du nur 5 Minuten zocken wolltest."],
+    ["🤡", "Wenn du sagst: Ich lerne morgen."],
+    ["😭", "Wenn das WLAN genau beim Zocken ausfällt."],
+    ["🗿", "Wenn du die Antwort weißt, aber nicht aufzeigst."],
+    ["🔥", "Wenn du endlich Freitag hast."]
+];
+
+let likes = 0;
+
+function newMeme() {
+    const random = Math.floor(Math.random() * memes.length);
+    document.getElementById("meme").textContent = memes[random][0];
+    document.getElementById("caption").textContent = memes[random][1];
+}
+
+function likeMeme() {
+    likes++;
+    document.getElementById("likes").textContent = likes;
+}
+</script>
+
+</body>
+</html>
+```
